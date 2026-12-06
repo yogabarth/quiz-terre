@@ -512,11 +512,10 @@ function showGate() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-$('gate-form').addEventListener('submit', async e => {
-  e.preventDefault();
+function submitGate() {
   const prenom = $('g-prenom').value.trim();
   const email = $('g-email').value.trim();
-  if (!prenom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!prenom || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     $('gate-error').style.display = 'block';
     return;
   }
@@ -529,6 +528,16 @@ $('gate-form').addEventListener('submit', async e => {
     });
   } catch {}
   finish(prenom);
+}
+
+$('gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  submitGate();
+});
+
+$('gate-form').querySelector('button[type=submit]').addEventListener('click', e => {
+  e.preventDefault();
+  submitGate();
 });
 
 function finish(prenom = '') {
