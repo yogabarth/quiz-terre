@@ -579,10 +579,9 @@ function finish(prenom = '') {
   $('r-pname').textContent = p.name;
   $('r-headline').innerHTML = p.headline;
   $('r-text').innerHTML = p.body.map(t => `<p>${t}</p>`).join('');
-  $('r-pistes').innerHTML = p.pistes;
-  $('r-hint').textContent = `Ton portrait : ${p.name}`;
-  $('r-cta').textContent = p.ctaLabel;
-  $('r-cta').href = `https://www.yogabarth.com/quiz-terre?portrait=${key}`;
+  if ($('r-pistes')) $('r-pistes').innerHTML = p.pistes;
+  if ($('r-hint')) $('r-hint').textContent = `Ton portrait : ${p.name}`;
+  if ($('r-cta')) { $('r-cta').textContent = p.ctaLabel; $('r-cta').href = `https://www.yogabarth.com/quiz-terre?portrait=${key}`; }
 
   $('r-cols').innerHTML = `
     <div class="r-col"><h3>✦ Tes forces Terre</h3><ul>${p.strengths.map(s=>`<li>${s}</li>`).join('')}</ul></div>
