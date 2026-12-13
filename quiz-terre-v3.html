@@ -6,6 +6,8 @@
 <title>Où en est ta Terre ? — Yogabarth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('WD8GyPmOOrj_P5scJ');</script>
 <style>
 :root {
   --bg: #f5f0f8;
@@ -25,9 +27,9 @@
   --shadow: 0 20px 56px -20px rgba(74,32,96,.18);
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.65 'Nunito Sans',system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+body{background:transparent;color:var(--ink);font:16px/1.65 'Nunito Sans',system-ui,sans-serif;min-height:100vh;overflow-x:clip}
 h1,h2,h3{font-family:Cormorant Garamond,Georgia,serif;line-height:1.1;text-wrap:balance;font-feature-settings:"liga" 0,"dlig" 0;font-variant-ligatures:none}
-.wrap{max-width:700px;margin:0 auto;padding:clamp(20px,4vw,56px) max(5vw,20px) 80px}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,40px) max(3vw,16px) 60px}
 .card{background:var(--panel);border-radius:4px;padding:clamp(24px,5vw,52px);box-shadow:var(--shadow)}
 
 /* Boutons */
@@ -521,6 +523,7 @@ function submitGate() {
   }
   $('gate-error').style.display = 'none';
   try {
+    // Notification à Yogabarth via FormSubmit
     fetch(FORMSUBMIT_URL, {
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -529,9 +532,14 @@ function submitGate() {
         email: email,
         source: 'quiz-terre',
         _subject: 'Nouvelle inscription — Quiz Terre',
-        _captcha: 'false',
-        _autoresponse: "Merci d’avoir pris le temps de faire ce quiz.\n\nOn espère qu’il t’a offert un moment de pause vraie — et peut-être quelques pistes pour mieux te comprendre, toi et ta façon d’habiter ton corps et ton quotidien.\n\nSi tu sens que tu veux aller plus loin, que tu as envie de t’ancrer vraiment, sur 21 jours, à ton rythme, le Défi Terre est fait pour toi. Yoga, méditation, nutrition intuitive, ancrage — une pratique douce et progressive pour revenir à l’essentiel.\n\nDécouvrir le Défi 21 jours : https://www.yogabarth.com/defi-21-jours\n\nAvec douceur,\nSophie & Julie\nYogabarth"
+        _captcha: 'false'
       }),
+    });
+    // Auto-reply depuis yogabarth@gmail.com via EmailJS
+    emailjs.send('service_06xsbbp', 'template_87zrexn', {
+      to_name: prenom,
+      to_email: email,
+      reply_to: 'yogabarth@gmail.com'
     });
   } catch {}
   finish(prenom);
