@@ -437,7 +437,7 @@ const A = new Array(Q.length).fill(null);
 let idx = 0;
 
 const $ = id => document.getElementById(id);
-const FORMSPREE = 'https://formspree.io/f/xpprzbbo';
+const FORMSUBMIT = 'https://formsubmit.co/ajax/yogabarth@gmail.com';
 
 function show(...ids) {
   ['intro','quiz','gate','result','offer'].forEach(s => $(s).style.display = ids.includes(s) ? 'block' : 'none');
@@ -521,10 +521,17 @@ function submitGate() {
   }
   $('gate-error').style.display = 'none';
   try {
-    fetch(FORMSPREE, {
+    fetch(FORMSUBMIT, {
       method:'POST',
       headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({prenom,email,source:'quiz-terre'}),
+      body:JSON.stringify({
+        prenom,
+        email,
+        source:'quiz-terre',
+        _subject:'Nouvelle inscription — Quiz Terre',
+        _replyto:email,
+        _autoresponse:"Merci d'avoir pris le temps de faire ce quiz.\n\nOn espère qu'il t'a offert un moment de pause vraie — et peut-être quelques pistes pour mieux te comprendre, toi et ta façon d'habiter ton corps et ton quotidien.\n\nSi tu sens que tu veux aller plus loin, que tu as envie de t'ancrer vraiment, sur 21 jours, à ton rythme, le Défi Terre est fait pour toi. Yoga, méditation, nutrition intuitive, ancrage — une pratique douce et progressive pour revenir à l'essentiel.\n\nDécouvrir le Défi 21 jours : https://www.yogabarth.com/defi-21-jours\n\nAvec douceur,\nSophie & Julie\nYogabarth"
+      }),
     });
   } catch {}
   finish(prenom);
