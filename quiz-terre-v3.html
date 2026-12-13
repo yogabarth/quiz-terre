@@ -437,7 +437,7 @@ const A = new Array(Q.length).fill(null);
 let idx = 0;
 
 const $ = id => document.getElementById(id);
-const FORMSUBMIT = 'https://formsubmit.co/ajax/yogabarth@gmail.com';
+const WEB3FORMS_KEY = '630a3b4e-8144-4a75-bd9f-7c6b51c290a1';
 
 function show(...ids) {
   ['intro','quiz','gate','result','offer'].forEach(s => $(s).style.display = ids.includes(s) ? 'block' : 'none');
@@ -521,16 +521,19 @@ function submitGate() {
   }
   $('gate-error').style.display = 'none';
   try {
-    fetch(FORMSUBMIT, {
+    fetch('https://api.web3forms.com/submit', {
       method:'POST',
       headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({
-        prenom,
-        email,
+        access_key: WEB3FORMS_KEY,
+        subject:'Nouvelle inscription — Quiz Terre',
+        from_name:'Yogabarth Quiz',
+        name: prenom,
+        email: email,
         source:'quiz-terre',
-        _subject:'Nouvelle inscription — Quiz Terre',
-        _replyto:email,
-        _autoresponse:"Merci d'avoir pris le temps de faire ce quiz.\n\nOn espère qu'il t'a offert un moment de pause vraie — et peut-être quelques pistes pour mieux te comprendre, toi et ta façon d'habiter ton corps et ton quotidien.\n\nSi tu sens que tu veux aller plus loin, que tu as envie de t'ancrer vraiment, sur 21 jours, à ton rythme, le Défi Terre est fait pour toi. Yoga, méditation, nutrition intuitive, ancrage — une pratique douce et progressive pour revenir à l'essentiel.\n\nDécouvrir le Défi 21 jours : https://www.yogabarth.com/defi-21-jours\n\nAvec douceur,\nSophie & Julie\nYogabarth"
+        botcheck: false,
+        replyto: email,
+        autoresponse: "Merci d'avoir pris le temps de faire ce quiz.\n\nOn espère qu'il t'a offert un moment de pause vraie — et peut-être quelques pistes pour mieux te comprendre, toi et ta façon d'habiter ton corps et ton quotidien.\n\nSi tu sens que tu veux aller plus loin, que tu as envie de t'ancrer vraiment, sur 21 jours, à ton rythme, le Défi Terre est fait pour toi. Yoga, méditation, nutrition intuitive, ancrage — une pratique douce et progressive pour revenir à l'essentiel.\n\nDécouvrir le Défi 21 jours : https://www.yogabarth.com/defi-21-jours\n\nAvec douceur,\nSophie & Julie\nYogabarth"
       }),
     });
   } catch {}
